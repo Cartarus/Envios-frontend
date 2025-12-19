@@ -1,7 +1,12 @@
 import { Box, Typography } from '@mui/material'
 import { LocalShipping } from '@mui/icons-material'
 
-export function LoginHeader() {
+
+interface Props {
+  textHeader: string
+}
+
+export function LoginHeader({textHeader}:Props) {
   return (
     <Box sx={{ textAlign: 'center', mb: 3 }}>
       <LocalShipping sx={{ fontSize: 48, color: 'primary.main', mb: 1 }} />
@@ -9,7 +14,7 @@ export function LoginHeader() {
         Sistema de Envíos
       </Typography>
       <Typography variant="body2" color="text.secondary">
-        Ingresa tus credenciales para continuar
+        {textHeader}
       </Typography>
     </Box>
   )

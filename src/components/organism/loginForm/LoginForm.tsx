@@ -19,7 +19,7 @@ export function LoginForm() {
 
   return (
     <Paper elevation={10} sx={{ p: 4, width: '100%', borderRadius: 2 }}>
-      <LoginHeader />
+      <LoginHeader textHeader="'ingresa tus credenciales para continuar'" />
 
       <Box component="form" onSubmit={handleSubmit}>
         <TextInput
