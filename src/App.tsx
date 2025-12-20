@@ -1,13 +1,10 @@
-import { Button } from "@mui/material"
+import { AppRouter } from "./routes/AppRouter"
 
 function App() {
 
   return (
     <>
-      <div>
-        Hola
-        <Button variant="contained">MUI Button</Button>
-      </div>
+      <AppRouter />
     </>
   )
 }
