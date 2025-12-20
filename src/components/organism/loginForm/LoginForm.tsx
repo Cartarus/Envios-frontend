@@ -10,8 +10,10 @@ import { AuthRedirect } from "@/components/molecules/AuthRedirect/AuthRedirect";
 import { useLoginMutation } from "@/store/api/authApi";
 import { useAppDispatch } from "@/store/hooks";
 import { setToken } from "@/store/slices/auth.slice";
+import { useNavigate } from "react-router-dom";
 
 export function LoginForm() {
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
   const [email, setEmail] = useState("");
@@ -24,6 +26,8 @@ export function LoginForm() {
     if (result.success) {
       // Dispatch an action to store user info and token
       dispatch(setToken(result.token));
+      navigate("/home");
+
     }
   };
 
