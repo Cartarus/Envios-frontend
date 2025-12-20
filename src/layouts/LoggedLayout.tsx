@@ -35,7 +35,7 @@ export const LoggedLayout = () => {
   };
 
   const menuItems = [
-    { text: "Cotizar envio", icon: <QuoteIcon />, path: "/dashboard" },
+    { text: "Cotizar envio", icon: <QuoteIcon />, path: "/quote" },
     { text: "Mis envios", icon: <ShippingIcon />, path: "/profile" },
   ];
 
