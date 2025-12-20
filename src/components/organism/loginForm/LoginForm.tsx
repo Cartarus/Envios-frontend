@@ -25,7 +25,7 @@ export function LoginForm() {
     const result = await login({ email, password }).unwrap();
     if (result.success) {
       // Dispatch an action to store user info and token
-      dispatch(setToken(result.token));
+      dispatch(setToken({ token: result.token, user: result.user }));
       navigate("/home");
 
     }
