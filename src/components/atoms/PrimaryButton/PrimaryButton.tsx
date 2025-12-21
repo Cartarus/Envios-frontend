@@ -4,9 +4,10 @@ interface Props {
   children: React.ReactNode
   type?: 'button' | 'submit',
   disabled?: boolean
+  sx?: object
 }
 
-export function PrimaryButton({ children, type = 'button', disabled = false }: Props) {
+export function PrimaryButton({ children, type = 'button', disabled = false ,sx}: Props) {
   return (
     <Button
       type={type}
@@ -14,7 +15,7 @@ export function PrimaryButton({ children, type = 'button', disabled = false }: P
       variant="contained"
       size="large"
       disabled={disabled}
-      sx={{ mt: 3, mb: 2 }}
+      sx={{ mt: 3, mb: 2, ...sx }}
     >
       {children}
     </Button>
