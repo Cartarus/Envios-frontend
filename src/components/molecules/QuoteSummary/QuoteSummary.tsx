@@ -1,6 +1,10 @@
 import { Box, Typography } from "@mui/material";
 import { PrimaryButton } from "@/components/atoms/PrimaryButton/PrimaryButton";
 import { PriceBox } from "@/components/atoms/PriceBox/PriceBox";
+import type { QuoteFormData } from "@/components/organism/QuoteContainer/QuoteContainer";
+import { useCreateRateMutation } from "@/store/api/shipmentApi";
+import { useNavigate } from "react-router";
+import { useState } from "react";
 
 interface Props {
   quote: {
@@ -10,38 +14,66 @@ interface Props {
     price: string;
   };
   getLocationName: (code: string) => string;
+  formData: QuoteFormData;
+  getLoationId: (code: string) => string;
 }
 
-export const QuoteSummary = ({ quote, getLocationName }: Props) => (
-  <Box 
-    display="flex" 
-    flexDirection="column" 
-    height="100%" 
-    justifyContent="space-between"
-  >
-    <Typography variant="h6" textAlign="center" color="primary">
-      Resumen de la Cotización
-    </Typography>
+export const QuoteSummary = ({ quote, getLocationName, formData,getLoationId }: Props) => {
 
-    <Box>
-      <Typography variant="caption">Origen</Typography>
-      <Typography>{getLocationName(quote.origin)}</Typography>
+  const navigate = useNavigate();
+  const [createRate] = useCreateRateMutation();
+  const [ showMessageSuccess, setShowMessageSuccess] = useState(false);
+
+  const handleCreateShipment = async() => {
+    const originId = getLoationId(quote.origin);
+    const destinationId = getLoationId(quote.destination);
+    const result = await createRate({
+      originId,
+      destinationId,
+      weight: Number(formData.weight),
+      height: Number(formData.height),
+      width: Number(formData.width),
+      length: Number(formData.length),
+      price: Number(quote.price),
+    }).unwrap();
+    if (result.success) {
+      setShowMessageSuccess(true);
+      setTimeout(() => {
+        navigate("/shippings");
+      }, 2000);
+    }
+  }
+  return (
+    <Box
+      display="flex"
+      flexDirection="column"
+      height="100%"
+      justifyContent="space-between"
+    >
+      <Typography variant="h6" textAlign="center" color="primary">
+        Resumen de la Cotización
+      </Typography>
+
+      <Box>
+        <Typography variant="caption">Origen</Typography>
+        <Typography>{getLocationName(quote.origin)}</Typography>
+      </Box>
+
+      <Box>
+        <Typography variant="caption">Destino</Typography>
+        <Typography>{getLocationName(quote.destination)}</Typography>
+      </Box>
+
+      <Box>
+        <Typography variant="caption">Peso</Typography>
+        <Typography>{quote.weightUsed} kg</Typography>
+      </Box>
+
+      <PriceBox price={quote.price} />
+
+      <PrimaryButton sx={{ bgcolor: "#F05A28" }} onClick={handleCreateShipment}>
+        Crear Envío
+      </PrimaryButton>
     </Box>
-
-    <Box>
-      <Typography variant="caption">Destino</Typography>
-      <Typography>{getLocationName(quote.destination)}</Typography>
-    </Box>
-
-    <Box>
-      <Typography variant="caption">Peso</Typography>
-      <Typography>{quote.weightUsed} kg</Typography>
-    </Box>
-
-    <PriceBox price={quote.price} />
-
-    <PrimaryButton sx={{ bgcolor: "#F05A28" }}>
-      Crear Envío
-    </PrimaryButton>
-  </Box>
-);
+  );
+};

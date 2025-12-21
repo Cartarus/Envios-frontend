@@ -13,7 +13,7 @@ export const PriceBox = ({ price }: { price: string }) => (
       Precio Total
     </Typography>
     <Typography variant="h4" color="white" fontWeight="bold">
-      {price}
+      ${price}
     </Typography>
   </Box>
 );
