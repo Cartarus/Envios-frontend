@@ -17,11 +17,9 @@ interface QuoteFormData {
 }
 
 export const QuoteContainer = () => {
-  // 🔹 RTK Query
   const { data: locations } = useGetLocationsQuery();
   const [getRate, { isError, error }] = useGetRateMutation();
 
-  // 🔹 Estado local
   const [quoteResult, setQuoteResult] = useState<RateResponse | null>(null);
   const [formData, setFormData] = useState<QuoteFormData>({
     origin: "",
