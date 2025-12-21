@@ -40,6 +40,7 @@ export const authApi = baseApi.injectEndpoints({
         method: "POST",
         body,
       }),
+      invalidatesTags: ['Shipments'],
     }),
     register: builder.mutation<RegisterResponse, RegisterRequest>({
       query: (body) => ({

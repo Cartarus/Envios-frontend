@@ -56,13 +56,14 @@ export const shipmentApi = baseApi.injectEndpoints({
       transformErrorResponse: (response: FetchBaseQueryError) => {
         return transformErrors(response, "Error al registrar el usuario");
       },
+      invalidatesTags: ['Shipments'],
     }),
     getShipments: builder.query<ShipmentsResponse, void>({
       query: () => ({
         url: '/shipment',
         method: 'GET',
       }),
-      keepUnusedDataFor: 0,
+      providesTags: ['Shipments'],
       transformErrorResponse: (response: FetchBaseQueryError) => {
         return transformErrors(response, "Error al obtener los envíos");
       },
