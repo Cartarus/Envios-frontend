@@ -2,8 +2,9 @@ import { Box, Typography } from "@mui/material";
 import { PrimaryButton } from "@/components/atoms/PrimaryButton/PrimaryButton";
 import { PriceBox } from "@/components/atoms/PriceBox/PriceBox";
 import type { QuoteFormData } from "@/components/organism/QuoteContainer/QuoteContainer";
-import { useCreateRateMutation } from "@/store/api/shipmentApi";
 import { useNavigate } from "react-router";
+import { AppModal } from "@/components/atoms/AppModal/AppModal";
+import { useCreateShipmentMutation } from "@/store/api/shipmentApi";
 import { useState } from "react";
 
 interface Props {
@@ -18,16 +19,20 @@ interface Props {
   getLoationId: (code: string) => string;
 }
 
-export const QuoteSummary = ({ quote, getLocationName, formData,getLoationId }: Props) => {
-
+export const QuoteSummary = ({
+  quote,
+  getLocationName,
+  formData,
+  getLoationId,
+}: Props) => {
   const navigate = useNavigate();
-  const [createRate] = useCreateRateMutation();
-  const [ showMessageSuccess, setShowMessageSuccess] = useState(false);
+  const [createShipment, { error, isError, reset }] = useCreateShipmentMutation();
+  const [showMessageSuccess, setShowMessageSuccess] = useState(false);
 
-  const handleCreateShipment = async() => {
+  const handleCreateShipment = async () => {
     const originId = getLoationId(quote.origin);
     const destinationId = getLoationId(quote.destination);
-    const result = await createRate({
+    const result = await createShipment({
       originId,
       destinationId,
       weight: Number(formData.weight),
@@ -42,7 +47,7 @@ export const QuoteSummary = ({ quote, getLocationName, formData,getLoationId }: 
         navigate("/shippings");
       }, 2000);
     }
-  }
+  };
   return (
     <Box
       display="flex"
@@ -74,6 +79,24 @@ export const QuoteSummary = ({ quote, getLocationName, formData,getLoationId }: 
       <PrimaryButton sx={{ bgcolor: "#F05A28" }} onClick={handleCreateShipment}>
         Crear Envío
       </PrimaryButton>
+
+      <AppModal
+        open={showMessageSuccess}
+        onClose={() => setShowMessageSuccess(false)}
+        message="¡Envío creado exitosamente!"
+        isSuccess={true}
+      />
+
+      <AppModal
+        open={isError}
+        onClose={() => reset()}
+        message={
+          error 
+            ? error.toString()
+            : "Error al crear el envío. Inténtalo de nuevo."
+        }
+        isSuccess={false}
+      />
     </Box>
   );
 };

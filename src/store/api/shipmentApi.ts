@@ -1,4 +1,6 @@
+import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { baseApi } from './baseApi';
+import { transformErrors } from './trasformErrors';
 
 export interface RateRequest {
   originId: string;
@@ -31,14 +33,17 @@ export interface RateResponse {
 
 export const shipmentApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    createRate: builder.mutation<RateResponse, RateRequest>({
+    createShipment: builder.mutation<RateResponse, RateRequest>({
       query: (body) => ({
         url: '/shipment',
         method: 'POST',
         body,
       }),
+      transformErrorResponse: (response: FetchBaseQueryError) => {
+        return transformErrors(response, "Error al registrar el usuario");
+      },
     }),
   }),
 });
 
-export const { useCreateRateMutation } = shipmentApi;
+export const { useCreateShipmentMutation } = shipmentApi;
