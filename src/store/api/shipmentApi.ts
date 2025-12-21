@@ -45,6 +45,32 @@ export interface ShipmentsResponse {
   shipments: ShipmentListItem[];
 }
 
+export interface TrackingHistoryItem {
+  status: string;
+  created_at: string;
+  location: string;
+}
+
+export interface ShipmentDetail {
+  id: string;
+  price: string;
+  created_at: string;
+  originId: string;
+  destinationId: string;
+  origin: string;
+  destination: string;
+  weight: number;
+  height: number;
+  width: number;
+  length: number;
+}
+
+export interface ShipmentDetailResponse {
+  success: boolean;
+  shipment: ShipmentDetail;
+  trackingHistory: TrackingHistoryItem[];
+}
+
 export const shipmentApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     createShipment: builder.mutation<RateResponse, RateRequest>({
@@ -68,7 +94,16 @@ export const shipmentApi = baseApi.injectEndpoints({
         return transformErrors(response, "Error al obtener los envíos");
       },
     }),
+    getShipmentById: builder.query<ShipmentDetailResponse, string>({
+      query: (id) => ({
+        url: `/shipment/${id}`,
+        method: 'GET',
+      }),
+      transformErrorResponse: (response: FetchBaseQueryError) => {
+        return transformErrors(response, "Error al obtener el detalle del envío");
+      },
+    }),
   }),
 });
 
-export const { useCreateShipmentMutation, useGetShipmentsQuery } = shipmentApi;
+export const { useCreateShipmentMutation, useGetShipmentsQuery, useGetShipmentByIdQuery } = shipmentApi;

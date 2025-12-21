@@ -18,10 +18,9 @@ interface Props {
     status: string;
     created_at: string;
   }>;
-  onView: (id: string) => void;
 }
 
-export const ShipmentsTable = ({ shipments, onView }: Props) => (
+export const ShipmentsTable = ({ shipments }: Props) => (
   <TableContainer component={Paper} elevation={3} sx={{ borderRadius: 2 }}>
     <Table>
       <TableHead>
@@ -48,7 +47,6 @@ export const ShipmentsTable = ({ shipments, onView }: Props) => (
             key={shipment.id}
             shipment={shipment}
             index={index}
-            onView={onView}
           />
         ))}
       </TableBody>

@@ -31,7 +31,6 @@ export const ShipmentsContainer = () => {
       {data?.shipments?.length ? (
         <ShipmentsTable
           shipments={data.shipments}
-          onView={(id: string) => alert(`Ver detalles ${id}`)}
         />
       ) : (
         <EmptyShipmentsState />
