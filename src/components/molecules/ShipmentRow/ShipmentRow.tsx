@@ -1,0 +1,62 @@
+import { MoneyText } from "@/components/atoms/MoneyText/MoneyText";
+import { StatusChip } from "@/components/atoms/StatusChip/StatusChip";
+import { TableRow, TableCell, Typography, Chip } from "@mui/material";
+
+interface Props {
+  shipment: {
+    id: string;
+    origin: string; 
+    destination: string;
+    price: string;
+    status: string;
+    created_at: string;
+  };
+  index: number;
+  onView: (id: string) => void;
+}
+
+export const ShipmentRow = ({ shipment, index, onView }: Props) => (
+  <TableRow
+    sx={{
+      "&:hover": { backgroundColor: "action.hover" },
+      backgroundColor: index % 2 === 0 ? "background.default" : "background.paper",
+    }}
+  >
+    <TableCell>
+      <Typography fontFamily="monospace">{shipment.id}</Typography>
+    </TableCell>
+
+    <TableCell>
+      <Chip label={shipment.origin} size="small" variant="outlined" color="primary"/>
+    </TableCell>
+
+    <TableCell>
+      <Chip label={shipment.destination} size="small" variant="outlined" color="secondary" />
+    </TableCell>
+
+    <TableCell align="right">
+      <MoneyText value={shipment.price} />
+    </TableCell>
+
+    <TableCell align="center">
+      <StatusChip status={shipment.status} />
+    </TableCell>
+
+    <TableCell>
+      <Typography variant="body2">
+        {new Date(shipment.created_at).toLocaleDateString("es-CO")}
+      </Typography>
+    </TableCell>
+
+    <TableCell>
+      <Typography
+        color="primary"
+
+        sx={{ cursor: "pointer", textDecoration: "underline" }}
+        onClick={() => onView(shipment.id)}
+      >
+        Ver Detalles
+      </Typography>
+    </TableCell>
+  </TableRow>
+);
