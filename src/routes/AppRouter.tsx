@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { ProtectedRoute } from "./ProtectedRoute"
 import { Home } from "@/pages/Home/Home"
 import { LoggedLayout } from "@/layouts/LoggedLayout"
+import { Quote } from "@/pages/Quote/Quote"
 
 export const AppRouter = () => {
   return (
@@ -16,6 +17,7 @@ export const AppRouter = () => {
         <Route element={<ProtectedRoute/>} >
           <Route element={<LoggedLayout />}>
             <Route path="/home" element={<Home />} />
+            <Route path="/quote" element={<Quote />} />
           </Route>
         </Route>
 

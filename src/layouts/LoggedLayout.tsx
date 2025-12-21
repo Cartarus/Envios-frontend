@@ -35,7 +35,7 @@ export const LoggedLayout = () => {
   };
 
   const menuItems = [
-    { text: "Cotizar envio", icon: <QuoteIcon />, path: "/dashboard" },
+    { text: "Cotizar envio", icon: <QuoteIcon />, path: "/quote" },
     { text: "Mis envios", icon: <ShippingIcon />, path: "/profile" },
   ];
 
@@ -45,7 +45,7 @@ export const LoggedLayout = () => {
     <Box display="flex" minHeight="100vh" bgcolor="#f5f7fa">
       {/* Sidebar */}
       <Box
-        width={260}
+        width={300}
         bgcolor="#1a1f36"
         color="white"
         display="flex"
