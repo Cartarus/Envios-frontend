@@ -7,7 +7,7 @@ import { QuoteForm } from "@/components/molecules/QuoteForm/QuoteForm";
 import { EmptyQuoteState } from "@/components/atoms/EmptyQuoteState/EmptyQuoteState";
 import { QuoteSummary } from "@/components/molecules/QuoteSummary/QuoteSummary";
 
-interface QuoteFormData {
+export interface QuoteFormData {
   origin: string;
   destination: string;
   weight: number | "";
@@ -17,11 +17,9 @@ interface QuoteFormData {
 }
 
 export const QuoteContainer = () => {
-  // 🔹 RTK Query
   const { data: locations } = useGetLocationsQuery();
   const [getRate, { isError, error }] = useGetRateMutation();
 
-  // 🔹 Estado local
   const [quoteResult, setQuoteResult] = useState<RateResponse | null>(null);
   const [formData, setFormData] = useState<QuoteFormData>({
     origin: "",
@@ -34,6 +32,9 @@ export const QuoteContainer = () => {
 
   const getLocationName = (code: string) =>
     locations?.locations.find((l) => l.code === code)?.name || code;
+
+  const getLoationId = (code: string) =>
+    locations?.locations.find((l) => l.code === code)?.id || code;  
 
   const handleChange = (field: string, value: string | number | "") => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -83,8 +84,10 @@ export const QuoteContainer = () => {
             <EmptyQuoteState />
           ) : (
             <QuoteSummary
+              formData={formData}
               quote={quoteResult.quote}
               getLocationName={getLocationName}
+              getLoationId={getLoationId}
             />
           )}
         </Paper>
