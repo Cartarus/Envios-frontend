@@ -35,7 +35,7 @@ export const ShipmentsTable = ({ shipments, onView }: Props) => (
             "Fecha",
             "Acciones",
           ].map((head) => (
-            <TableCell key={head} sx={{ color: "white", fontWeight: "bold" }}>
+            <TableCell key={head} sx={{ color: "white", fontWeight: "bold",textAlign:"center" }}>
               {head}
             </TableCell>
           ))}

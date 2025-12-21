@@ -22,19 +22,19 @@ export const ShipmentRow = ({ shipment, index, onView }: Props) => (
       backgroundColor: index % 2 === 0 ? "background.default" : "background.paper",
     }}
   >
-    <TableCell>
+    <TableCell align="center">
       <Typography fontFamily="monospace">{shipment.id}</Typography>
     </TableCell>
 
-    <TableCell>
+    <TableCell align="center">
       <Chip label={shipment.origin} size="small" variant="outlined" color="primary"/>
     </TableCell>
 
-    <TableCell>
+    <TableCell align="center">
       <Chip label={shipment.destination} size="small" variant="outlined" color="secondary" />
     </TableCell>
 
-    <TableCell align="right">
+    <TableCell align="center">
       <MoneyText value={shipment.price} />
     </TableCell>
 
@@ -42,13 +42,13 @@ export const ShipmentRow = ({ shipment, index, onView }: Props) => (
       <StatusChip status={shipment.status} />
     </TableCell>
 
-    <TableCell>
+    <TableCell align="center">
       <Typography variant="body2">
         {new Date(shipment.created_at).toLocaleDateString("es-CO")}
       </Typography>
     </TableCell>
 
-    <TableCell>
+    <TableCell align="center">
       <Typography
         color="primary"
 
