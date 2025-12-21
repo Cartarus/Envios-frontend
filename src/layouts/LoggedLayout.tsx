@@ -36,7 +36,7 @@ export const LoggedLayout = () => {
 
   const menuItems = [
     { text: "Cotizar envio", icon: <QuoteIcon />, path: "/quote" },
-    { text: "Mis envios", icon: <ShippingIcon />, path: "/profile" },
+    { text: "Mis envios", icon: <ShippingIcon />, path: "/shippings" },
   ];
 
   const isActive = (path: string) => location.pathname === path;

@@ -26,9 +26,23 @@ export interface Shipment {
   created_at: string;
 }
 
+export interface ShipmentListItem {
+  id: string;
+  price: string;
+  status: string;
+  created_at: string;
+  origin: string;
+  destination: string;
+}
+
 export interface RateResponse {
   success: boolean;
   shipment: Shipment;
+}
+
+export interface ShipmentsResponse {
+  success: boolean;
+  shipments: ShipmentListItem[];
 }
 
 export const shipmentApi = baseApi.injectEndpoints({
@@ -43,7 +57,17 @@ export const shipmentApi = baseApi.injectEndpoints({
         return transformErrors(response, "Error al registrar el usuario");
       },
     }),
+    getShipments: builder.query<ShipmentsResponse, void>({
+      query: () => ({
+        url: '/shipment',
+        method: 'GET',
+      }),
+      keepUnusedDataFor: 0,
+      transformErrorResponse: (response: FetchBaseQueryError) => {
+        return transformErrors(response, "Error al obtener los envíos");
+      },
+    }),
   }),
 });
 
-export const { useCreateShipmentMutation } = shipmentApi;
+export const { useCreateShipmentMutation, useGetShipmentsQuery } = shipmentApi;
