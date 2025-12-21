@@ -6,6 +6,7 @@ import { useNavigate } from "react-router";
 import { AppModal } from "@/components/atoms/AppModal/AppModal";
 import { useCreateShipmentMutation } from "@/store/api/shipmentApi";
 import { useState } from "react";
+import { AppTooltip } from "@/components/atoms/AppTooltip/AppTooltip";
 
 interface Props {
   quote: {
@@ -28,6 +29,7 @@ export const QuoteSummary = ({
   const navigate = useNavigate();
   const [createShipment, { error, isError, reset }] = useCreateShipmentMutation();
   const [showMessageSuccess, setShowMessageSuccess] = useState(false);
+  const [shipmentId, setShipmentId] = useState(""); 
 
   const handleCreateShipment = async () => {
     const originId = getLoationId(quote.origin);
@@ -43,9 +45,10 @@ export const QuoteSummary = ({
     }).unwrap();
     if (result.success) {
       setShowMessageSuccess(true);
+      setShipmentId(result.shipment.id);
       setTimeout(() => {
         navigate("/shippings");
-      }, 2000);
+      }, 4000);
     }
   };
   return (
@@ -71,7 +74,15 @@ export const QuoteSummary = ({
 
       <Box>
         <Typography variant="caption">Peso</Typography>
-        <Typography>{quote.weightUsed} kg</Typography>
+        <Typography>
+          {quote.weightUsed} kg{" "}
+          {quote.weightUsed !== formData.weight && (
+            <>
+            (Peso Volumen)
+            <AppTooltip message="Se cotiza con el peso mayor entre el peso real y el peso volumen. El peso volumen se calcula como: (alto × ancho × largo) / 2500, aproximando al valor entero superior." />
+            </>
+          )}
+        </Typography>
       </Box>
 
       <PriceBox price={quote.price} />
@@ -83,7 +94,7 @@ export const QuoteSummary = ({
       <AppModal
         open={showMessageSuccess}
         onClose={() => setShowMessageSuccess(false)}
-        message="¡Envío creado exitosamente!"
+        message={`¡Envío creado exitosamente con el id: ${shipmentId}!`}
         isSuccess={true}
       />
 

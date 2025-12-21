@@ -69,7 +69,7 @@ export const Shippings = () => {
           <Table sx={{ minWidth: 650 }}>
             <TableHead>
               <TableRow sx={{ backgroundColor: 'primary.main' }}>
-                <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>ID</TableCell>
+                <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>ID del envio</TableCell>
                 <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Origen</TableCell>
                 <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Destino</TableCell>
                 <TableCell sx={{ color: 'white', fontWeight: 'bold' }} align="right">Precio</TableCell>
@@ -89,7 +89,7 @@ export const Shippings = () => {
                 >
                   <TableCell>
                     <Typography variant="body2" fontFamily="monospace">
-                      {shipment.id.substring(0, 8)}...
+                      {shipment.id}
                     </Typography>
                   </TableCell>
                   <TableCell>
