@@ -34,7 +34,7 @@ yarn install
 Copia el archivo `.env.example` a `.env`:
 
 ```bash
-cp .env.example .env
+cp .envExample .env
 ```
 
 Edita el archivo `.env` y configura la URL del backend:
