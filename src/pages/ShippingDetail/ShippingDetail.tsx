@@ -24,7 +24,11 @@ export const ShippingDetail = () => {
   const navigate = useNavigate();
 
   const { data, isLoading, error } = useGetShipmentByIdQuery(
-    idShipping ?? ""
+    idShipping ?? "",
+    {
+      pollingInterval: 5000, 
+      skipPollingIfUnfocused: true, 
+    }
   );
 
   if (isLoading) {
