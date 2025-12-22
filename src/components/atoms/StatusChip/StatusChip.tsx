@@ -1,5 +1,17 @@
+// atoms/StatusChip/StatusChip.tsx
 import { Chip } from "@mui/material";
 
-export const StatusChip = ({ status }: { status: string }) => (
-  <Chip label={status} color="warning" size="small" sx={{ fontWeight: "bold" }} />
-);
+interface Props {
+  status: string;
+}
+
+export const StatusChip = ({ status }: Props) => {
+  const color =
+    status === "Entregado"
+      ? "success"
+      : status === "En tránsito"
+      ? "warning"
+      : "default";
+
+  return <Chip label={status} color={color} size="small" />;
+};
