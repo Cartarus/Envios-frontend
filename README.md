@@ -13,7 +13,7 @@ Aplicación frontend para la gestión de envíos y cotizaciones.
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <url-del-repositorio>
+git clone https://github.com/Cartarus/Envios-frontend.git
 cd Envios-frontend
 ```
 
