@@ -6,7 +6,7 @@ interface ShipmentInfoCardProps {
   shipment: {
     origin: string;
     destination: string;
-    created_at: string;
+    createdAt: string;
     price: string;
   };
 }   
@@ -20,7 +20,7 @@ export const ShipmentInfoCard = ({ shipment }: ShipmentInfoCardProps) => (
         <InfoItem label="Destino" value={shipment.destination} />
         <InfoItem
           label="Fecha de creación"
-          value={new Date(shipment.created_at).toLocaleString("es-CO")}
+          value={new Date(shipment.createdAt).toLocaleString("es-CO")}
         />
         <InfoItem
           label="Precio"

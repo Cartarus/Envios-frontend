@@ -54,7 +54,7 @@ export interface TrackingHistoryItem {
 export interface ShipmentDetail {
   id: string;
   price: string;
-  created_at: string;
+  createdAt: string;
   originId: string;
   destinationId: string;
   origin: string;
