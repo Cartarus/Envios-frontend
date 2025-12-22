@@ -6,7 +6,7 @@ interface ShipmentTrackingCardProps {
   history: {
     status: string;
     location: string;
-    created_at: string;
+    createdAt: string;
   }[];
 }
 export const ShipmentTrackingCard = ({ history }: ShipmentTrackingCardProps) => (

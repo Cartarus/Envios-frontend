@@ -47,7 +47,7 @@ export interface ShipmentsResponse {
 
 export interface TrackingHistoryItem {
   status: string;
-  created_at: string;
+  createdAt: string;
   location: string;
 }
 

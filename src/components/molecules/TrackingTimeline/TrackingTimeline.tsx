@@ -13,12 +13,12 @@ interface TrackingTimelineProps {
   history: {
     status: string;
     location: string;
-    created_at: string;
+    createdAt: string;
   }[];
 }   
 export const TrackingTimeline = ({ history }: TrackingTimelineProps) => (
   <Stepper orientation="vertical" sx={{ mt: 3 }}>
-    {history.map((item: { status: string; location: string; created_at: string }, index: number) => (
+    {history.map((item: { status: string; location: string; createdAt: string }, index: number) => (
       <Step key={index} active completed>
         <StepLabel>
           <Box display="flex" alignItems="center" gap={2}>
@@ -30,7 +30,7 @@ export const TrackingTimeline = ({ history }: TrackingTimelineProps) => (
         </StepLabel>
         <StepContent>
           <Typography variant="body2" color="text.secondary">
-            {new Date(item.created_at).toLocaleString("es-CO")}
+            {new Date(item.createdAt).toLocaleString("es-CO")}
           </Typography>
         </StepContent>
       </Step>
