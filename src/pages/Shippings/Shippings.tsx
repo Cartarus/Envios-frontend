@@ -1,6 +1,3 @@
+import { ShipmentsContainer } from "@/components/organism/ShipmentsContainer/ShipmentsContainer";
 
-export const Shippings = () => {
-  return (
-    <div>Shippings</div>
-  )
-}
+export const Shippings = () => <ShipmentsContainer />;
